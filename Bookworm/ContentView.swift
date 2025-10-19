@@ -7,12 +7,11 @@
 import SwiftData
 import SwiftUI
 
-
 struct ContentView: View {
     @Environment(\.modelContext) var modelContext
     @Query(sort: [
         SortDescriptor(\Book.title),
-        SortDescriptor(\Book.author) 
+        SortDescriptor(\Book.author)
     ]) var books: [Book]
      
     @State private var showingAddScreen = false
@@ -34,6 +33,7 @@ struct ContentView: View {
                           }
                       }
                   }
+                  .onDelete(perform: deleteBooks)
                   
               }
               .navigationTitle("Bookworm")
@@ -41,6 +41,10 @@ struct ContentView: View {
                   DetailView(book: book)
               }
               .toolbar {
+                  ToolbarItem(placement: .topBarLeading) {
+                     EditButton()
+                  }
+                  
                   ToolbarItem(placement: .navigationBarTrailing) {
                       Button("Add Book", systemImage: "plus") {
                           showingAddScreen.toggle()
@@ -50,6 +54,13 @@ struct ContentView: View {
               .sheet(isPresented: $showingAddScreen) {
                   AddBookView()
               }
+        }
+    }
+    
+    func deleteBooks(at offsets: IndexSet) {
+        for offset in offsets {
+            let book = books[offset]
+            modelContext.delete(book)
         }
     }
 }
