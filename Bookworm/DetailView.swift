@@ -12,7 +12,7 @@ struct DetailView: View {
     var body: some View {
         ScrollView {
             ZStack(alignment: .bottomTrailing) {
-                Image(book.genre)
+                Image(book .genre)
                     .resizable()
                     .scaledToFit()
                 
